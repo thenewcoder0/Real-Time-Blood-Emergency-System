@@ -1,0 +1,17 @@
+{
+  "name": "blood-emergency-system-root",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "web-app",
+    "mobile-app",
+    "ai-service",
+    "shared"
+  ],
+  "scripts": {
+    "install-all": "npm install",
+    "dev-backend": "npm run dev --workspace=backend",
+    "dev-web": "npm run dev --workspace=web-app"
+  }
+}
