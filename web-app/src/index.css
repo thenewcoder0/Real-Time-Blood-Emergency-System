@@ -1,24 +1,50 @@
 /* web-app/src/index.css */
-body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: #f8fafc;
-  color: #334155;
-  margin: 0;
-  padding: 0;
+
+/* 1. DEFINE THEME VARIABLES */
+:root {
+  --bg-body: #f8fafc;
+  --text-main: #334155;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --input-bg: #f8fafc;
+  --item-bg: rgba(0, 0, 0, 0.03);
+  --heading-color: #b91c1c; /* Blood red */
 }
 
-h1 {
-  color: #b91c1c; /* Blood red */
+/* 🌙 DARK MODE VARIABLE OVERRIDES */
+body.dark-mode {
+  --bg-body: #0f172a; 
+  --text-main: #f8fafc; 
+  --card-bg: #1e293b; 
+  --card-border: #334155;
+  --input-bg: #0f172a;
+  --item-bg: rgba(255, 255, 255, 0.05);
+  --heading-color: #f87171; /* Lighter red for dark mode */
+}
+
+/* 2. CORE STYLES */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h3 {
+  color: var(--heading-color);
   margin-bottom: 5px;
 }
 
-/* Make inputs look like a real app */
+/* 3. FORM INPUTS */
 input, select {
   width: 100%;
   padding: 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--card-border);
   border-radius: 6px;
-  background-color: #f8fafc;
+  background-color: var(--input-bg);
+  color: var(--text-main);
   font-size: 14px;
   box-sizing: border-box;
   transition: border-color 0.2s;
@@ -29,7 +55,7 @@ input:focus, select:focus {
   border-color: #ef4444;
 }
 
-/* Professional buttons */
+/* 4. BUTTONS */
 button {
   width: 100%;
   background-color: #ef4444;
@@ -48,61 +74,25 @@ button:hover {
   background-color: #dc2626;
 }
 
-/* Card styling for our components */
+/* 5. CARD CONTAINERS */
 .card-container {
-  background: white;
+  background: var(--card-bg);
   padding: 25px;
   border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--card-border);
+  transition: background-color 0.3s ease;
 }
 
-/* 🌙 DARK MODE OVERRIDES */
-body {
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-body.dark-mode {
-  background-color: #0f172a; 
-  color: #f8fafc; 
-}
-
-body.dark-mode .card-container {
-  background-color: #1e293b; 
-  border-color: #334155;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
-}
-
-body.dark-mode input, 
-body.dark-mode select {
-  background-color: #0f172a;
-  border-color: #334155;
-  color: #f8fafc;
-}
-
-body.dark-mode h1, 
-body.dark-mode h3 {
-  color: #f87171; 
-}
-
-/* NEW: Clean classes for the Emergency List */
+/* 6. EMERGENCY LIST & ALERTS */
 .emergency-alert-box {
   margin-top: 20px;
   padding: 20px;
-  background-color: #fff5f5; /* Light pink for light mode */
+  background-color: var(--item-bg);
   border-radius: 8px;
 }
 
 .emergency-list-item {
   padding: 10px;
-  border-bottom: 1px solid #ffcccc;
-}
-
-/* When Dark Mode is on, change those classes! */
-body.dark-mode .emergency-alert-box {
-  background-color: #2e1014; /* Deep dark red for dark mode */
-}
-
-body.dark-mode .emergency-list-item {
-  border-bottom: 1px solid #4c1d24; 
+  border-bottom: 1px solid var(--card-border);
 }
